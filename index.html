@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Ti 💖</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Parisienne&family=Poppins:wght@300;500;700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fff0f5, #ffe6f0);
+      color: #444;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    header {
+      text-align: center;
+      padding: 80px 20px 40px;
+      color: #ff3b8d;
+    }
+
+    header h1 {
+      font-family: 'Parisienne', cursive;
+      font-size: 3em;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2em;
+      color: #777;
+    }
+
+    /* === SLIDER === */
+    .slider {
+      position: relative;
+      max-width: 1000px;
+      margin: 40px auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(255, 0, 128, 0.3);
+      z-index: 2;
+    }
+
+    .slides {
+      display: flex;
+      width: 2400%;
+      animation: slide 1280s infinite;
+    }
+
+    .slides img {
+      width: 100%;
+      object-fit: cover;
+    }
+
+    @keyframes slide {
+      0% { transform: translateX(0); }
+      4.16% { transform: translateX(-100%); }
+      8.32% { transform: translateX(-200%); }
+      12.48% { transform: translateX(-300%); }
+      16.64% { transform: translateX(-400%); }
+      20.8% { transform: translateX(-500%); }
+      24.96% { transform: translateX(-600%); }
+      29.12% { transform: translateX(-700%); }
+      33.28% { transform: translateX(-800%); }
+      37.44% { transform: translateX(-900%); }
+      41.6% { transform: translateX(-1000%); }
+      45.76% { transform: translateX(-1100%); }
+      49.92% { transform: translateX(-1200%); }
+      54.08% { transform: translateX(-1300%); }
+      58.24% { transform: translateX(-1400%); }
+      62.4% { transform: translateX(-1500%); }
+      66.56% { transform: translateX(-1600%); }
+      70.72% { transform: translateX(-1700%); }
+      74.88% { transform: translateX(-1800%); }
+      79.04% { transform: translateX(-1900%); }
+      83.2% { transform: translateX(-2000%); }
+      87.36% { transform: translateX(-2100%); }
+      91.52% { transform: translateX(-2200%); }
+      95.68% { transform: translateX(-2300%); }
+      100% { transform: translateX(0); }
+    }
+
+    .message-section {
+      text-align: center;
+      padding: 60px 20px;
+      background: #fff;
+      border-top-left-radius: 50px;
+      border-top-right-radius: 50px;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+      z-index: 2;
+      position: relative;
+    }
+
+    .message-section h2 {
+      font-family: 'Parisienne', cursive;
+      font-size: 2.5em;
+      color: #ff3b8d;
+      margin-bottom: 20px;
+    }
+
+    .message-section p {
+      font-size: 1.1em;
+      color: #555;
+      max-width: 700px;
+      margin: 10px auto;
+      line-height: 1.8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      font-size: 1em;
+      background: #ffebf5;
+      color: #ff3b8d;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .floating {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    /* === Decoraciones flotantes (Kuromis, corazones) === */
+    .decoraciones {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .decoraciones img {
+      position: absolute;
+      width: 60px;
+      opacity: 0.7;
+      animation: flotar 25s infinite linear;
+    }
+
+    @keyframes flotar {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0.8; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* === LATERALES ESTÁTICOS === */
+    .lateral {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 100px;
+      z-index: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .lateral img {
+      width: 80px;
+      opacity: 0.9;
+      transition: transform 1s ease-in-out, filter 1s ease-in-out;
+    }
+
+    /* Efecto de brillo/latido en corazones */
+    .corazon {
+      animation: latido 3s infinite ease-in-out;
+      filter: drop-shadow(0 0 10px #ff6bb5);
+    }
+
+    @keyframes latido {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px #ff6bb5); }
+      50% { transform: scale(1.2); filter: drop-shadow(0 0 20px #ff3b8d); }
+    }
+
+    .izquierda { left: 0; }
+    .derecha { right: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- Música de fondo -->
+  <audio autoplay loop>
+    <source src="audio/musica.mp3" type="audio/mp3">
+    Tu navegador no soporta el audio.
+  </audio>
+
+  <!-- Decoraciones flotantes (Kuromis, corazones animados) -->
+  <div class="decoraciones">
+    <img src="https://www.citypng.com/public/uploads/preview/kuromi-kitty-sanrio-character-illustration-hd-png-7358116966708904rkr7pioju.png" style="left:10%; animation-delay: 0s;">
+    <img src="https://www.citypng.com/public/uploads/preview/sanrio-character-kawaii-kuromi-character-hd-png-735811696610428etybpb3xz6.png" style="left:30%; animation-delay: 4s;">
+    <img src="https://www.citypng.com/public/uploads/preview/kawaii-sanrio-my-melody-kuromi-hd-transparent-background-735811696610209gdbgn67aoe.png" style="left:50%; animation-delay: 8s;">
+    <img src="https://www.vhv.rs/dpng/d/606-6067618_kuromi-kuromisticker-sanrio-sanriocharacters-hellokitty-sanrio-kuromi-hd.png" style="left:70%; animation-delay: 2s;">
+    <img src="https://www.citypng.com/public/uploads/preview/shy-kuromi-with-colorful-hearts-hd-transparent-png-735811696609013ddz54ddt6r.png" style="left:85%; animation-delay: 6s;">
+  </div>
+
+  <!-- Laterales con elementos estáticos -->
+  <div class="lateral izquierda">
+    <img src="https://www.citypng.com/public/uploads/preview/hello-kitty-cute-kawaii-hd-png-7358116971699505rkfo3wvndc.png">
+    <img class="corazon" src="https://cdn-icons-png.flaticon.com/512/535/535234.png">
+    <img src="https://upload.wikimedia.org/wikipedia/en/5/59/Hello_Kitty_character_portrait.png">
+  </div>
+
+  <div class="lateral derecha">
+    <img class="corazon" src="https://cdn-icons-png.flaticon.com/512/535/535285.png">
+    <img src="https://www.citypng.com/public/uploads/preview/hello-kitty-happy-face-hd-png-7358116971698309psbb2xslqz.png">
+    <img class="corazon" src="https://www.citypng.com/public/uploads/preview/pink-love-heart-icon-transparent-background-735811698637413bhr7mkz6ip.png">
+  </div>
+
+  <header class="floating">
+    <h1>Mi princesa 💖</h1>
+    <p>No existe ninguna razón para no amarte, y 100 para hacerlo cada día más.</p>
+  </header>
+
+  <!-- SLIDER DE 24 FOTOS -->
+  <div class="slider">
+    <div class="slides">
+      <img src="img/foto1.jpg">
+      <img src="img/foto2.jpg">
+      <img src="img/foto3.jpg">
+      <img src="img/foto4.jpg">
+      <img src="img/foto5.jpg">
+      <img src="img/foto6.jpg">
+      <img src="img/foto7.jpg">
+      <img src="img/foto8.jpg">
+      <img src="img/foto9.jpg">
+      <img src="img/foto10.jpg">
+      <img src="img/foto11.jpg">
+      <img src="img/foto12.jpg">
+      <img src="img/foto13.jpg">
+      <img src="img/foto14.jpg">
+      <img src="img/foto15.jpg">
+      <img src="img/foto16.jpg">
+      <img src="img/foto17.jpg">
+      <img src="img/foto18.jpg">
+      <img src="img/foto19.jpg">
+      <img src="img/foto20.jpg">
+      <img src="img/foto21.jpg">
+      <img src="img/foto22.jpg">
+      <img src="img/foto23.jpg">
+      <img src="img/foto24.jpg">
+    </div>
+  </div>
+
+  <section class="message-section">
+    <h2>Mi flaquita linda 💌</h2>
+    <p>Eres la razón por la que sonrío sin motivo, la calma en mis días grises y el sueño que nunca quiero dejar de soñar.</p>
+    <p>Cada momento contigo es un regalo que guardo en mi corazón, y cada mirada tuya ilumina mi mundo entero.</p>
+    <p>No hay distancia, tiempo ni razón que cambie lo que siento. Porque amarte es, simplemente, mi destino. 💗</p>
+  </section>
+
+  <footer>
+    Hecho con todo mi amor Yisus💞 
+  </footer>
+
+</body>
+</html>
